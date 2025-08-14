@@ -129,7 +129,7 @@ def search(
             if url_encode:
                 result["url"] = urllib.parse.quote_plus(result["url"])
 
-            print("\t".join(result.values()))
+            print("\t".join(map(str, result.values())))
     except requests.HTTPError as err:
         logging.error("Could not retrieve search results: %s", err)
     except (BrokenPipeError, IOError):
