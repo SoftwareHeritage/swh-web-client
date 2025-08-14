@@ -64,9 +64,7 @@ def web(ctx: Context, config_file: str):
         # recursive merge not done by config.read
         conf = config.merge_configs(DEFAULT_CONFIG, conf)
     except Exception:
-        logging.warning(
-            "Using default configuration (cannot load custom one)", exc_info=True
-        )
+        logging.warning("Using default configuration (cannot load custom one)")
         conf = DEFAULT_CONFIG
 
     ctx.ensure_object(dict)
