@@ -563,7 +563,11 @@ def typify_json(data: Any, obj_type: str) -> Any:
                 target["target"] = to_swhid(target["target_type"], target["target"])
     elif obj_type == REVISION:
         data["id"] = to_swhid(obj_type, data["id"])
-        data["directory"] = to_swhid(DIRECTORY, data["directory"])
+        directory = data["directory"]
+        if directory:
+            data["directory"] = to_swhid(DIRECTORY, directory)
+        else:
+            data["directory"] = None
         for key in ("date", "committer_date"):
             data[key] = to_optional_date(data[key])
         for parent in data["parents"]:

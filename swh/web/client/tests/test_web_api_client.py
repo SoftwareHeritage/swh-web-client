@@ -484,6 +484,26 @@ def test_typify_json_minimal_revision():
     assert revision_typed["date"] is None
 
 
+def test_typify_json_missing_revision():
+    """
+    Some revisions can be dead links: for example, when using a non-archived git
+    repository as a submodule. In that case the returned object should reflect
+    we're missing the directory.
+    """
+    revision_data = {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "directory": None,
+        "date": "2020-01-20T15:20:40-05:00",
+        "committer_date": None,
+        "parents": [],
+    }
+    revision_typed = typify_json(revision_data, "revision")
+    pid = "swh:1:rev:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    assert revision_typed["id"] == CoreSWHID.from_string(pid)
+    assert revision_typed["date"] is not None
+    assert revision_typed["directory"] is None
+
+
 @pytest.mark.parametrize(
     "swhid",
     [
