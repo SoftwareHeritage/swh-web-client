@@ -1,4 +1,4 @@
-# Copyright (C) 2020-2021  The Software Heritage developers
+# Copyright (C) 2020-2025  The Software Heritage developers
 # See the AUTHORS file at the top-level directory of this distribution
 # License: GNU General Public License version 3, or any later version
 # See top-level LICENSE file for more information
@@ -11,9 +11,6 @@ from typing import Any, Dict, List
 import click
 from click.core import Context
 
-from swh.auth.cli import auth as auth_cli
-from swh.auth.cli import generate_token as auth_generate_token
-from swh.auth.cli import revoke_token as auth_revoke_token
 from swh.core.cli import swh as swh_cli_group
 
 CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
@@ -206,6 +203,8 @@ def auth(ctx: Context):
 
     That command group is deprecated, use ``swh auth`` instead.
     """
+    from swh.auth.cli import auth as auth_cli
+
     _forward_context(ctx, auth_cli, client_id="swh-web")
 
 
@@ -226,6 +225,8 @@ def generate_token(ctx: Context, username: str):
     token has a much longer expiration time than classical OIDC
     sessions (usually several dozens of days).
     """
+    from swh.auth.cli import generate_token as auth_generate_token
+
     _forward_context(ctx, auth_generate_token, username=username)
 
 
@@ -240,4 +241,6 @@ def revoke_token(ctx: Context, token: str):
 
     The token is definitely revoked after that operation.
     """
+    from swh.auth.cli import revoke_token as auth_revoke_token
+
     _forward_context(ctx, auth_revoke_token, token=token)
