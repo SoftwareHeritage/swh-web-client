@@ -28,6 +28,8 @@ conversions and pagination.
 
 """
 
+from __future__ import annotations
+
 import concurrent.futures
 from datetime import datetime
 import heapq
@@ -188,7 +190,7 @@ class _RateLimitInfo:
         self.__dict__["wait_ns"] = wait_ns
         return wait_ns
 
-    def replacing(self, other: "_RateLimitInfo") -> bool:
+    def replacing(self, other: _RateLimitInfo) -> bool:
         """return True if `self` as "better" information that "other"o
 
         The two criteria to decide something is better are:
@@ -298,18 +300,18 @@ class _RateLimitEnforcer:
     """
 
     _queue: Optional[queue.Queue] = None
-    _limiter: Optional["_RateLimitEnforcer"] = None
+    _limiter: Optional[_RateLimitEnforcer] = None
     _limiter_thread = None  # not really needed, but lets keep it around.
     _limiter_lock = threading.Lock()
 
     @classmethod
-    def new_info(cls, client: "WebAPIClient", info: _RateLimitInfo) -> None:
+    def new_info(cls, client: WebAPIClient, info: _RateLimitInfo) -> None:
         """pass new _RateLimitInfo from client to the _RateLimitEnforcer"""
         feed = cls._get_limiter()
         feed.put((client, info))
 
     @classmethod
-    def current_rate_limit_delay(cls, client: "WebAPIClient") -> float:
+    def current_rate_limit_delay(cls, client: WebAPIClient) -> float:
         """return the current rate limit delay for this Client (in second)"""
         limiter = cls._limiter
         if limiter is None:
@@ -393,7 +395,7 @@ class _RateLimitEnforcer:
     def _next_events(
         self,
         current: int,
-    ) -> Iterator[Tuple["WebAPIClient", _RateLimitEvent]]:
+    ) -> Iterator[Tuple[WebAPIClient, _RateLimitEvent]]:
         """iterate over the (client, event) pair that is both ready and valid
 
         Readiness is computed compared to "current".
@@ -453,7 +455,7 @@ class _RateLimitEnforcer:
 
     def _next_infos(
         self,
-    ) -> Iterator[Tuple[int, "WebAPIClient", _RateLimitInfo]]:
+    ) -> Iterator[Tuple[int, WebAPIClient, _RateLimitInfo]]:
         """iterate over the available (client, _RateLimitInfo) pairs
 
         If no new information are currently available, this wait until then
