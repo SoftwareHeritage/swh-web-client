@@ -301,7 +301,8 @@ class _RateLimitEnforcer:
 
     _queue: Optional[queue.Queue] = None
     _limiter: Optional[_RateLimitEnforcer] = None
-    _limiter_thread = None  # not really needed, but lets keep it around.
+    # not really needed, but lets keep it around.
+    _limiter_thread: Optional[threading.Thread] = None
     _limiter_lock = threading.Lock()
 
     @classmethod
